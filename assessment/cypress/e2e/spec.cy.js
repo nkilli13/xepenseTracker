@@ -1,7 +1,8 @@
 describe('Expense Tracker Tests', () => {
   beforeEach(() => {
     // Visit the application root
-    cy.visit('http://localhost:3000'); // Replace with your app's URL
+    cy.visit('http://43.205.114.134:8081/');
+
   });
   it('should load the home page correctly', () => {
   cy.contains('Expense Tracker'); // Check if the heading is present

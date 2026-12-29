@@ -4,7 +4,6 @@ import { useState } from "react";
 function AddIncomeModal({ onClose, onSubmit }) {
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
-  const [error, setError] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -12,20 +11,15 @@ function AddIncomeModal({ onClose, onSubmit }) {
     const numericAmount = Number(amount);
 
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      setError("Please enter a valid amount.");
-      return;
-    }
-
-    if (!description.trim()) {
-      setError("Please enter an income source.");
       return;
     }
 
     onSubmit({
       amount: numericAmount,
-      description: description.trim(),
+      description: description.trim() || "Income",
       category: "Income",
       type: "income",
+      date: new Date().toISOString().slice(0, 10),
     });
 
     onClose();
@@ -39,7 +33,7 @@ function AddIncomeModal({ onClose, onSubmit }) {
       >
         <div className="modal-header">
           <h2>Add Income</h2>
-          <button className="close-button" onClick={onClose}>
+          <button type="button" className="close-button" onClick={onClose}>
             ×
           </button>
         </div>
@@ -48,14 +42,11 @@ function AddIncomeModal({ onClose, onSubmit }) {
           <label>Income Amount</label>
           <input
             type="number"
+            placeholder="Income Amount"
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
             min="0.01"
             step="0.01"
-            placeholder="Enter amount"
-            value={amount}
-            onChange={(event) => {
-              setAmount(event.target.value);
-              setError("");
-            }}
             required
           />
 
@@ -64,26 +55,15 @@ function AddIncomeModal({ onClose, onSubmit }) {
             type="text"
             placeholder="Enter income source"
             value={description}
-            onChange={(event) => {
-              setDescription(event.target.value);
-              setError("");
-            }}
-            required
+            onChange={(event) => setDescription(event.target.value)}
           />
 
-          {error && <p className="form-error">{error}</p>}
-
           <div className="modal-actions">
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={onClose}
-            >
+            <button type="button" className="cancel-button" onClick={onClose}>
               Cancel
             </button>
-
             <button type="submit" className="save-button">
-              Add Income
+              Add Balance
             </button>
           </div>
         </form>
@@ -93,4 +73,3 @@ function AddIncomeModal({ onClose, onSubmit }) {
 }
 
 export default AddIncomeModal;
-

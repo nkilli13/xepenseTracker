@@ -16,7 +16,7 @@ function AddExpenseModal({ onClose, onSubmit }) {
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Food");
-  const [error, setError] = useState("");
+  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -24,12 +24,10 @@ function AddExpenseModal({ onClose, onSubmit }) {
     const numericAmount = Number(amount);
 
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      setError("Please enter a valid amount.");
       return;
     }
 
     if (!description.trim()) {
-      setError("Please enter an expense description.");
       return;
     }
 
@@ -38,6 +36,7 @@ function AddExpenseModal({ onClose, onSubmit }) {
       description: description.trim(),
       category,
       type: "expense",
+      date,
     });
 
     onClose();
@@ -51,44 +50,37 @@ function AddExpenseModal({ onClose, onSubmit }) {
       >
         <div className="modal-header">
           <h2>Add Expenses</h2>
-
-          <button className="close-button" onClick={onClose}>
+          <button type="button" className="close-button" onClick={onClose}>
             ×
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
-          <label>Expense Amount</label>
-
+          <label>Expense Description</label>
           <input
-            type="number"
-            min="0.01"
-            step="0.01"
-            placeholder="Enter amount"
-            value={amount}
-            onChange={(event) => {
-              setAmount(event.target.value);
-              setError("");
-            }}
+            type="text"
+            name="title"
+            placeholder="Enter expense description"
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
             required
           />
 
-          <label>Expense Description</label>
-
+          <label>Expense Amount</label>
           <input
-            type="text"
-            placeholder="Enter expense description"
-            value={description}
-            onChange={(event) => {
-              setDescription(event.target.value);
-              setError("");
-            }}
+            type="number"
+            name="price"
+            placeholder="Enter amount"
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+            min="0.01"
+            step="0.01"
             required
           />
 
           <label>Category</label>
-
           <select
+            name="category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
           >
@@ -99,17 +91,19 @@ function AddExpenseModal({ onClose, onSubmit }) {
             ))}
           </select>
 
-          {error && <p className="form-error">{error}</p>}
+          <label>Date</label>
+          <input
+            type="date"
+            name="date"
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+            required
+          />
 
           <div className="modal-actions">
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={onClose}
-            >
+            <button type="button" className="cancel-button" onClick={onClose}>
               Cancel
             </button>
-
             <button type="submit" className="save-button">
               Add Expense
             </button>

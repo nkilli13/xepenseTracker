@@ -17,8 +17,7 @@ import {
 
 import "./App.css";
 
-const STORAGE_KEY = "expense-tracker-transactions";
-
+const STORAGE_KEY = "expenses";
 function App() {
   const [transactions, setTransactions] = useState(() => {
     try {
@@ -48,10 +47,10 @@ function App() {
     const newTransaction = {
       ...data,
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      date: new Date().toLocaleDateString("en-IN"),
+      date: data.date || new Date().toISOString().slice(0, 10),
       createdAt: Date.now(),
     };
-
+  
     setTransactions((previous) => [
       ...previous,
       newTransaction,
